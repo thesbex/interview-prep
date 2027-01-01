@@ -24,4 +24,6 @@ $("f").onsubmit = async ev => { ev.preventDefault(); say(""); $("b").disabled = 
     else if (mode === "up") { const s = await api("/auth/v1/signup" + back, {b: {email, password}}); if (s && s.access_token) await enter(s); mode = "in"; draw(); say(T.mail, 1); }
     else if (mode === "fo") { await api("/auth/v1/recover" + back, {b: {email}}); say(T.sent, 1); } else { const x = await api("/auth/v1/user", {m: "PUT", t: rec, b: {password}}); mode = "in"; $("e").value = x && x.email || ""; draw(); say(T.sent && (fr ? "Mot de passe enregistré. Connecte-toi." : "Password saved. Sign in."), 1); }
   } catch (x) { say(typeof x === "string" ? x : T.net); } };
+// signed in from another tab: this one opens too, instead of asking again
+addEventListener("storage", e => { if (e.key === "ip-auth" && e.newValue && !rec) setTimeout(() => location.reload(), 2500); });
 </script></body></html>
